@@ -15,8 +15,7 @@ export class AppComponent {
   result: string = '';
   showResult: boolean = false;
   isEligible: boolean = false;
-  showSeniorYearQuestion: boolean = false;
-  isSeniorYear: boolean = false;
+  showDelegateChoice: boolean = false;
   userAge: number = 0;
 
   checkEligibility() {
@@ -24,7 +23,7 @@ export class AppComponent {
       this.result = 'Please enter your birth date.';
       this.showResult = true;
       this.isEligible = false;
-      this.showSeniorYearQuestion = false;
+      this.showDelegateChoice = false;
       return;
     }
 
@@ -44,7 +43,7 @@ export class AppComponent {
   }
 
   determineEligibility(age: number) {
-    this.showSeniorYearQuestion = false;
+    this.showDelegateChoice = false;
     
     if (age < 14) {
       this.isEligible = false;
@@ -53,9 +52,9 @@ export class AppComponent {
       this.isEligible = true;
       this.result = `You are ${age} years old on ${this.eligibilityDate}. You qualify as a Teen Delegate!`;
     } else if (age === 18) {
-      this.showSeniorYearQuestion = true;
+      this.showDelegateChoice = true;
       this.isEligible = true;
-      this.result = `You are ${age} years old on ${this.eligibilityDate}. Please indicate if you're in your senior year of high school to determine your delegate category.`;
+      this.result = `You are ${age} years old on ${this.eligibilityDate}. You may compete as either a Teen Delegate or Miss Delegate. Please note: whichever category you choose will be in effect for the entire year and cannot be changed.`;
     } else if (age >= 19 && age <= 27) {
       this.isEligible = true;
       this.result = `You are ${age} years old on ${this.eligibilityDate}. You qualify as a Miss Delegate!`;
@@ -67,14 +66,13 @@ export class AppComponent {
     this.showResult = true;
   }
 
-  selectSeniorYear(isSenior: boolean) {
-    this.isSeniorYear = isSenior;
-    this.showSeniorYearQuestion = false;
+  selectDelegateCategory(isTeen: boolean) {
+    this.showDelegateChoice = false;
     
-    if (isSenior) {
-      this.result = `You are ${this.userAge} years old on ${this.eligibilityDate} and in your senior year. You may compete as a Teen Delegate!`;
+    if (isTeen) {
+      this.result = `You are ${this.userAge} years old on ${this.eligibilityDate}. You have chosen to compete as a Teen Delegate! This choice is valid for the entire year.`;
     } else {
-      this.result = `You are ${this.userAge} years old on ${this.eligibilityDate}. You qualify as a Miss Delegate!`;
+      this.result = `You are ${this.userAge} years old on ${this.eligibilityDate}. You have chosen to compete as a Miss Delegate! This choice is valid for the entire year.`;
     }
   }
 
@@ -83,8 +81,7 @@ export class AppComponent {
     this.result = '';
     this.showResult = false;
     this.isEligible = false;
-    this.showSeniorYearQuestion = false;
-    this.isSeniorYear = false;
+    this.showDelegateChoice = false;
     this.userAge = 0;
   }
 }
