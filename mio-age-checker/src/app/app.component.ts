@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 export class AppComponent {
   title = 'Miss Indiana Age Eligibility Checker';
   birthDate: string = '';
-  eligibilityDate: string = '2026-06-15'; // Hardcoded date for comparison
+  eligibilityDate: string = '2026-09-1'; // Hardcoded date for comparison
   result: string = '';
   showResult: boolean = false;
   isEligible: boolean = false;
@@ -55,7 +55,7 @@ export class AppComponent {
       this.showDelegateChoice = true;
       this.isEligible = true;
       this.result = `You are ${age} years old on ${this.eligibilityDate}. You may compete as either a Teen Delegate or Miss Delegate. Please note: whichever category you choose will be in effect for the entire year and cannot be changed.`;
-    } else if (age >= 19 && age <= 27) {
+    } else if (age >= 19 && age <= 28) {
       this.isEligible = true;
       this.result = `You are ${age} years old on ${this.eligibilityDate}. You qualify as a Miss Delegate!`;
     } else {
