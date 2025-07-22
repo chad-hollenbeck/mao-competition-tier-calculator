@@ -11,12 +11,23 @@ import { CommonModule } from '@angular/common';
 export class AppComponent {
   title = 'Miss Indiana Age Eligibility Checker';
   birthDate: string = '';
-  eligibilityDate: string = '2026-09-1'; // Hardcoded date for comparison
+  eligibilityDate: Date =  new Date('2026-09-01T23:59:59Z'); // Hardcoded date for comparison
   result: string = '';
   showResult: boolean = false;
   isEligible: boolean = false;
   showDelegateChoice: boolean = false;
   userAge: number = 0;
+
+  dateString: string = '';
+
+
+  constructor(){
+    // format the date into MM/dd/yyyy format
+    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    this.eligibilityDate = new Date(this.eligibilityDate.toLocaleDateString('en-US', options));
+    this.eligibilityDate.setHours(23, 59, 59, 999); // Set to end of the day
+    this.dateString = this.eligibilityDate.toLocaleDateString('en-US', options);
+  }
 
   checkEligibility() {
     if (!this.birthDate) {
@@ -47,20 +58,20 @@ export class AppComponent {
     
     if (age < 14) {
       this.isEligible = false;
-      this.result = `You are ${age} years old on ${this.eligibilityDate}. Unfortunately, you must be at least 14 years old to participate.`;
+      this.result = `You are ${age} years old on ${this.dateString}. Unfortunately, you must be at least 14 years old to participate.`;
     } else if (age >= 14 && age <= 17) {
       this.isEligible = true;
-      this.result = `You are ${age} years old on ${this.eligibilityDate}. You qualify as a Teen Delegate!`;
+      this.result = `You are ${age} years old on ${this.dateString}. You qualify as a Teen Delegate!`;
     } else if (age === 18) {
       this.showDelegateChoice = true;
       this.isEligible = true;
-      this.result = `You are ${age} years old on ${this.eligibilityDate}. You may compete as either a Teen Delegate or Miss Delegate. Please note: whichever category you choose will be in effect for the entire year and cannot be changed.`;
+      this.result = `You are ${age} years old on ${this.dateString}. You may compete as either a Teen Delegate or Miss Delegate. Please note: whichever category you choose will be in effect for the entire year and cannot be changed.`;
     } else if (age >= 19 && age <= 28) {
       this.isEligible = true;
-      this.result = `You are ${age} years old on ${this.eligibilityDate}. You qualify as a Miss Delegate!`;
+      this.result = `You are ${age} years old on ${this.dateString}. You qualify as a Miss Delegate!`;
     } else {
       this.isEligible = false;
-      this.result = `You are ${age} years old on ${this.eligibilityDate}. Unfortunately, you must be 27 years old or younger to participate.`;
+      this.result = `You are ${age} years old on ${this.dateString}. Unfortunately, you must be 28 years old or younger to participate.`;
     }
     
     this.showResult = true;
